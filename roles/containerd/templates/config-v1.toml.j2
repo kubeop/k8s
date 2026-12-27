@@ -5,7 +5,6 @@ state = "{{ containerd.state | default("/run/containerd") }}"
 oom_score = {{ containerd.oom_score | default(0) }}
 
 [grpc]
-  address = "{{ containerd.state | default("/run/containerd") }}/containerd.sock"
   max_recv_message_size = {{ containerd.grpc.max_recv_message_size }}
   max_send_message_size = {{ containerd.grpc.max_send_message_size }}
 
@@ -21,7 +20,6 @@ oom_score = {{ containerd.oom_score | default(0) }}
   grpc_histogram = {{ containerd.metrics.grpc_histogram | default(false) | lower }}
 
 [plugins]
-
   [plugins."io.containerd.grpc.v1.cri"]
     sandbox_image = "{{ containerd.cri.sandbox_image.repo }}:{{ containerd.cri.sandbox_image.tag }}"
     max_container_log_line_size = {{ containerd.cri.max_container_log_line_size }}

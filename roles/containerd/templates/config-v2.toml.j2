@@ -1,27 +1,45 @@
+{% if containerd.version is version('2.3.0', '>=') %}
+version = 4
+{% else %}
 version = 3
+{% endif %}
 
 root = "{{ containerd.root | default("/var/lib/containerd") }}"
 state = "{{ containerd.state | default("/run/containerd") }}"
 oom_score = {{ containerd.oom_score | default(0) }}
 
+{% if containerd.version is version('2.3.0', '>=') %}
+[plugins."io.containerd.server.v1.grpc"]
+{% else %}
 [grpc]
-  address = "{{ containerd.state | default("/run/containerd") }}/containerd.sock"
+{% endif %}
   max_recv_message_size = {{ containerd.grpc.max_recv_message_size }}
   max_send_message_size = {{ containerd.grpc.max_send_message_size }}
 
 [debug]
-  address = "{{ containerd.debug.address }}"
   level = "{{ containerd.debug.level }}"
   format = "{{ containerd.debug.format }}"
+{% if containerd.version is version('2.3.0', '>=') %}
+
+[plugins."io.containerd.server.v1.debug"]
+{% endif %}
+  address = "{{ containerd.debug.address }}"
   uid = {{ containerd.debug.uid }}
   gid = {{ containerd.debug.gid }}
 
+{% if containerd.version is version('2.3.0', '>=') %}
+[plugins."io.containerd.server.v1.metrics"]
+  address = "{{ containerd.metrics.address | default('') }}"
+
+[plugins."io.containerd.metrics.v1.grpc-prometheus"]
+  grpc_histogram = {{ containerd.metrics.grpc_histogram | default(false) | lower }}
+{% else %}
 [metrics]
   address = "{{ containerd.metrics.address | default('') }}"
   grpc_histogram = {{ containerd.metrics.grpc_histogram | default(false) | lower }}
+{% endif %}
 
 [plugins]
-
   [plugins."io.containerd.cri.v1.runtime"]
     max_container_log_line_size = {{ containerd.cri.max_container_log_line_size }}
     enable_unprivileged_ports = {{ containerd.cri.enable_unprivileged_ports | lower }}
@@ -66,7 +84,9 @@ oom_score = {{ containerd.oom_score | default(0) }}
 
   [plugins."io.containerd.cri.v1.images"]
     snapshotter = "{{ containerd.containerd.snapshotter | default("overlayfs") }}"
+{% if containerd_discard_unpacked_layers and containerd.version is version('2.1.0', '<') %}
     discard_unpacked_layers = {{ containerd.containerd.discard_unpacked_layers | lower }}
+{% endif %}
     image_pull_progress_timeout = "{{ containerd.cri.image_pull_progress_timeout }}"
 
   [plugins."io.containerd.cri.v1.images".pinned_images]
@@ -77,15 +97,3 @@ oom_score = {{ containerd.oom_score | default(0) }}
 
   [plugins."io.containerd.nri.v1.nri"]
     disable = {{ 'false' if containerd.nri.enabled else 'true' }}
-
-{% if containerd.tracing.enabled %}
-  [plugins."io.containerd.tracing.processor.v1.otlp"]
-    endpoint = "{{ containerd.tracing.endpoint }}"
-    protocol = "{{ containerd.tracing.protocol }}"
-{% if containerd.tracing.protocol == "grpc" %}
-    insecure = false
-{% endif %}
-  [plugins."io.containerd.internal.v1.tracing"]
-    sampling_ratio = {{ containerd.tracing.sampling_ratio }}
-    service_name = "{{ containerd.tracing.service_name }}"
-{% endif %}

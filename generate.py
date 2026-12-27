@@ -18,6 +18,7 @@ images = {
     "docker.io/calico/node": data['calico']['version'],
     "docker.io/calico/cni": data['calico']['version'],
     "docker.io/calico/typha": data['calico']['version'],
+    "docker.io/calico/third-party-cni-plugins": data['calico']['version'],
     "registry.aliyuncs.com/google_containers/pause": data['containerd']['cri']['sandbox_image']['tag'],
     "docker.io/coredns/coredns": data['coredns']['version'],
     "registry.k8s.io/dns/k8s-dns-node-cache": data['nodelocaldns']['version'],

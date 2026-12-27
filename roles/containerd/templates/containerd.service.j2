@@ -17,11 +17,22 @@ RestartSec=5
 # in the kernel. We recommend using cgroups to do container-local accounting.
 LimitNPROC=infinity
 LimitCORE=infinity
+LimitNOFILE=1048576
+LimitMEMLOCK=infinity
 
 # Comment TasksMax if your systemd version does not supports it.
 # Only systemd 226 and above support this version.
 TasksMax=infinity
 OOMScoreAdjust=-999
+
+# Tracing environment
+{% if containerd.tracing.enabled and containerd.version is version('2.0.0', '>=') %}
+Environment="OTEL_EXPORTER_OTLP_ENDPOINT={{ containerd.tracing.endpoint }}"
+Environment="OTEL_EXPORTER_OTLP_PROTOCOL={{ containerd.tracing.protocol }}"
+Environment="OTEL_SERVICE_NAME={{ containerd.tracing.service_name }}"
+Environment="OTEL_TRACES_SAMPLER=parentbased_traceidratio"
+Environment="OTEL_TRACES_SAMPLER_ARG={{ containerd.tracing.sampling_ratio }}"
+{% endif %}
 
 [Install]
 WantedBy=multi-user.target
