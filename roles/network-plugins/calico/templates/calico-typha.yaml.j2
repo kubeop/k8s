@@ -96,9 +96,10 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - image: "{{calico.registry}}/typha:{{ calico.version }}"
+        - image: "{{calico.registry}}/calico:{{ calico.version }}"
           imagePullPolicy: IfNotPresent
           name: calico-typha
+          args: ["component", "typha"]
           ports:
             - containerPort: 5473
               name: calico-typha

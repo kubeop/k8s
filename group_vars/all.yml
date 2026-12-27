@@ -301,10 +301,8 @@ flannel:
 calico:
   # calico 版本
   version: v3.33.1
-  # {{calico.registry}}/kube-controllers:{{calico.version}}
+  # {{calico.registry}}/calico:{{calico.version}}
   # {{calico.registry}}/node:{{calico.version}}
-  # {{calico.registry}}/cni:{{calico.version}}
-  # {{calico.registry}}/typha:{{ calico.version }}
   # {{calico.registry}}/third-party-cni-plugins:{{ calico.version }}
   registry: hkccr.ccs.tencentyun.com/kube-platform
   # "ipip" or "bgp" or "mix"

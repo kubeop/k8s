@@ -660,7 +660,7 @@ spec:
         # It can be deleted if this is a fresh installation, or if you have already
         # upgraded to use calico-ipam.
         - name: upgrade-ipam
-          image: {{calico.registry}}/cni:{{ calico.version }}
+          image: {{calico.registry}}/calico:{{ calico.version }}
           imagePullPolicy: IfNotPresent
           command: ["/usr/bin/calico-ipam", "-upgrade"]
           envFrom:
@@ -700,7 +700,7 @@ spec:
         # This container installs the CNI binaries
         # and CNI network config file on each node.
         - name: install-cni
-          image: {{calico.registry}}/cni:{{ calico.version }}
+          image: {{calico.registry}}/calico:{{ calico.version }}
           imagePullPolicy: IfNotPresent
           args: ["component", "cni", "install"]
           envFrom:
@@ -1072,7 +1072,7 @@ spec:
       priorityClassName: system-cluster-critical
       containers:
         - name: calico-kube-controllers
-          image: {{calico.registry}}/kube-controllers:{{ calico.version }}
+          image: {{calico.registry}}/calico:{{ calico.version }}
           imagePullPolicy: IfNotPresent
           args: ["component", "kube-controllers", "--health-port=9440"]
           env:
