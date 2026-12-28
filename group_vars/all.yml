@@ -209,6 +209,7 @@ containerd:
     max_recv_message_size: 16777216
     max_send_message_size: 16777216
   debug:
+    address: ""
     level: "info"
     format: ""
     uid: 0

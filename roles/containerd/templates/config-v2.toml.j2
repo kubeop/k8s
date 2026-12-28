@@ -66,8 +66,6 @@ oom_score = {{ containerd.oom_score | default(0) }}
         [plugins."io.containerd.cri.v1.runtime".containerd.runtimes.runc]
 {% endif %}
           privileged_without_host_devices = false
-          runtime_engine = ""
-          runtime_root = ""
           runtime_type = "io.containerd.runc.v2"
 
 {% if gpu is defined and  gpu == 'true' %}
@@ -84,7 +82,7 @@ oom_score = {{ containerd.oom_score | default(0) }}
 
   [plugins."io.containerd.cri.v1.images"]
     snapshotter = "{{ containerd.containerd.snapshotter | default("overlayfs") }}"
-{% if containerd_discard_unpacked_layers and containerd.version is version('2.1.0', '<') %}
+{% if containerd.containerd.discard_unpacked_layers and containerd.version is version('2.1.0', '<') %}
     discard_unpacked_layers = {{ containerd.containerd.discard_unpacked_layers | lower }}
 {% endif %}
     image_pull_progress_timeout = "{{ containerd.cri.image_pull_progress_timeout }}"

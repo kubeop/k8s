@@ -51,8 +51,6 @@ oom_score = {{ containerd.oom_score | default(0) }}
         [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc]
 {% endif %}
           privileged_without_host_devices = false
-          runtime_engine = ""
-          runtime_root = ""
           runtime_type = "io.containerd.runc.v2"
 
 {% if gpu is defined and  gpu == 'true' %}
