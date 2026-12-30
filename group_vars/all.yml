@@ -335,6 +335,10 @@ cilium:
     operator.image.useDigest: false
     hubble.relay.image.repository: "hkccr.ccs.tencentyun.com/kube-platform/hubble-relay"
     hubble.relay.image.useDigest: false
+    hubble.ui.backend.image.repository: "hkccr.ccs.tencentyun.com/kube-platform/hubble-ui-backend"
+    hubble.ui.backend.image.useDigest: false
+    hubble.ui.frontend.image.repository: "hkccr.ccs.tencentyun.com/kube-platform/hubble-ui"
+    hubble.ui.frontend.image.useDigest: false
     routingMode: tunnel   # 路由模式，支持 tunnel 和 native
     autoDirectNodeRoutes: false
     tunnelProtocol: vxlan # 隧道协议，mode=tunnel时必填
@@ -360,6 +364,7 @@ cilium:
     hubble.tls.enabled: true
     hubble.tls.auto.enabled: true
     hubble.peerService.enabled: true
+    hubble.ui.enabled: false
     hubble.relay.enabled: true
     hubble.relay.replicas: 2
     hubble.relay.tls.server.enabled: false

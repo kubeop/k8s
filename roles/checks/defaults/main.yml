@@ -5,3 +5,4 @@ supported_os_distributions:
   - 'AlmaLinux'
   - 'Rocky'
   - 'TencentOS'
+  - 'Alibaba Cloud Linux'

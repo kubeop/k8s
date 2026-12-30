@@ -10,6 +10,7 @@
 - Debian 12，13
 - TencentOS Server 3
 - Kylin Server v11
+- Alibaba Cloud Linux 3，4
 
 
 
@@ -22,7 +23,7 @@
 
 ## 支持kubernetes版本
 
-- 1.26.x ~ 1.37.x
+- 1.26.x ~ 1.38.x
 
 
 

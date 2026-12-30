@@ -11,7 +11,7 @@
       - socat
     state: present
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: worker_app
 
 - name: Worker | Install dependency
@@ -137,7 +137,7 @@
     name: iptables-nft
     state: present
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
     - kubernetes.proxy.mode == 'ipvs'
     - not (kubernetes.proxy.replacement | default(false))
   tags:

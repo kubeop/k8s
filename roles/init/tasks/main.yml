@@ -81,7 +81,7 @@
     policy: "{{ 'targeted' if system.selinux_enabled == true else omit }}"
     state: "{{ 'enforcing' if system.selinux_enabled == true else 'disabled' }}"
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: security
 
 - name: Init | Config apparmor
@@ -194,7 +194,7 @@
   notify:
     - restart systemd-journald
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: journal
 
 - name: Init | Install base application
@@ -207,7 +207,6 @@
       - wget
       - lsof
       - unzip
-      - lrzsz
       - rsync
       - telnet
       - bash-completion
@@ -223,7 +222,7 @@
       - policycoreutils-python-utils
     state: present
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: install_app
 
 - name: Init | Install base application

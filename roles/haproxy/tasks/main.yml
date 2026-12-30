@@ -20,7 +20,7 @@
   tags: generate_haproxy_cfg
 
 - name: Loadbalance | Set selinux for metrics port
-  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS'] and system.selinux_enabled == true
+  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux'] and system.selinux_enabled == true
   community.general.seport:
     ports: "9110"
     proto: tcp
@@ -31,7 +31,7 @@
     - generate_haproxy_cfg
 
 - name: Loadbalance | Set selinux for loadbalance port
-  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS'] and system.selinux_enabled == true
+  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux'] and system.selinux_enabled == true
   community.general.seport:
     ports: "{{ loadbalance.port }}"
     proto: tcp

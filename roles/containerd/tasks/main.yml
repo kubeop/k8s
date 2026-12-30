@@ -7,7 +7,7 @@
       - libseccomp-devel
     state: present
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: containerd_app
 
 - name: Worker | Install dependency
@@ -25,7 +25,7 @@
     name: container-selinux
     state: present
   when:
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
     - system.selinux_enabled == true
   tags: containerd_app
 
@@ -40,7 +40,7 @@
     enabled: yes
   when:
     - gpu is defined and gpu == 'true'
-    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS']
+    - ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux']
   tags: gpu_runtime
 
 - name: Worker | Add nvidia-container-toolkit apt repository

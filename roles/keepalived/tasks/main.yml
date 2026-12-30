@@ -6,7 +6,7 @@
   tags: install_keepalived
 
 - name: Loadbalance | Set SELinux context for keepalived
-  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS'] and system.selinux_enabled == true
+  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux'] and system.selinux_enabled == true
   community.general.sefcontext:
     target: "/usr/libexec/keepalived(/.*)?"
     setype: keepalived_unconfined_script_exec_t
@@ -31,7 +31,7 @@
     - restart keepalived
 
 - name: Loadbalance | Set selinux for keepalived
-  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS'] and system.selinux_enabled == true
+  when: ansible_os_family in ['RedHat', 'AlmaLinux', 'Rocky', 'TencentOS', 'Alibaba Cloud Linux'] and system.selinux_enabled == true
   ansible.builtin.command: restorecon -irv /usr/libexec/keepalived
   tags: set_keepalived_selinux
 
